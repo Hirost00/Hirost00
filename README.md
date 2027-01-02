@@ -64,24 +64,24 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/0-profile-details.svg">
-    <img src="./profile-summary-card-output/github/0-profile-details.svg" width="98.5%" alt="Contributions in the last year">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg">
+    <img src="./assets/card-profile-light.svg" width="98.5%" alt="Contributions in the last year">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/1-repos-per-language.svg">
-    <img src="./profile-summary-card-output/github/1-repos-per-language.svg" width="49%" alt="Top languages by repository">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repos-dark.svg">
+    <img src="./assets/card-repos-light.svg" width="49%" alt="Top languages by repository">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/2-most-commit-language.svg">
-    <img src="./profile-summary-card-output/github/2-most-commit-language.svg" width="49%" alt="Top languages by commit">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-commits-dark.svg">
+    <img src="./assets/card-commits-light.svg" width="49%" alt="Top languages by commit">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/3-stats.svg">
-    <img src="./profile-summary-card-output/github/3-stats.svg" width="49%" alt="GitHub stats">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-stats-dark.svg">
+    <img src="./assets/card-stats-light.svg" width="49%" alt="GitHub stats">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/4-productive-time.svg">
-    <img src="./profile-summary-card-output/github/4-productive-time.svg" width="49%" alt="Commits by hour of day">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-hours-dark.svg">
+    <img src="./assets/card-hours-light.svg" width="49%" alt="Commits by hour of day">
   </picture>
 </p>
 
