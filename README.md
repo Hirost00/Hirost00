@@ -3,7 +3,7 @@
     <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="./assets/hero-narrow-dark.svg">
     <source media="(max-width: 767px)" srcset="./assets/hero-narrow-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-wide-dark.svg">
-    <img src="./assets/hero-wide-light.svg" width="100%" alt="Hirost00: TypeScript, React, AWS, Terraform">
+    <img src="./assets/hero-wide-light.svg" width="100%" alt="Hirost00">
   </picture>
 </p>
 

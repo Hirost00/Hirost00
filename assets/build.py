@@ -18,7 +18,6 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 OUT = Path(__file__).parent
-TAGLINE = ["TypeScript", "React", "AWS", "Terraform"]
 
 THEMES = {
     "light": dict(panel="#FFD23F", word="#1B1B1F", text="#1F2328", ring="#1F2328",
@@ -110,7 +109,7 @@ BLINK = "@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.
 
 def hero(theme, narrow):
     t = THEMES[theme]
-    w, h, size, base = (600, 320, 92, 158) if narrow else (1200, 320, 170, 190)
+    w, h, size, base = (600, 180, 92, 124) if narrow else (1200, 260, 170, 194)
     x = (w - advance("Hirost00", size)) / 2
     zero = advance("0", size)
     ex = x + advance("Hirost", size)
@@ -132,17 +131,7 @@ def hero(theme, narrow):
         f'<path d="{outline("Hirost", x, base, size)}" fill="{t["word"]}"/>'
         + eye(ex, base, size, t["word"], "a") + eye(ex + zero, base, size, t["word"], "b")
     )
-    rows = [TAGLINE[:2], TAGLINE[2:]] if narrow else [TAGLINE]
-    small = 26 if narrow else 28
-    for i, row in enumerate(rows):
-        gap = small * 1.4
-        total = sum(advance(s, small) for s in row) + gap * (len(row) - 1)
-        tx = (w - total) / 2
-        for s in row:
-            y = base + (62 if narrow else 72) + i * 44
-            body += f'<path d="{outline(s, tx, y, small)}" fill="{t["word"]}"/>'
-            tx += advance(s, small) + gap
-    return svg(w, h, "Hirost00: " + ", ".join(TAGLINE), css, body)
+    return svg(w, h, "Hirost00", css, body)
 
 
 def heading(theme, label, scene):
