@@ -25,14 +25,17 @@ THEMES = {
 }
 NO_LANGUAGE = ("(none)", "#8B949E")
 
-ACCOUNT = """{ viewer { id login
+ACCOUNT = """{ viewer { id
   pullRequests { totalCount } issues { totalCount } } }"""
-REPOS = """query($author: ID!, $cursor: String) { viewer {
-  repositories(first: 50, after: $cursor, ownerAffiliations: OWNER) {
+REPOS = """query($cursor: String) { viewer {
+  repositories(first: 50, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
     pageInfo { hasNextPage endCursor }
-    nodes { isFork primaryLanguage { name color }
-      defaultBranchRef { target { ... on Commit {
-        history(author: {id: $author}) { totalCount } } } } } } } }"""
+    nodes { id primaryLanguage { name color } } } } }"""
+# "authors" includes co-authors, whose commits GitHub counts as contributions too.
+COMMITS = """query($id: ID!, $cursor: String) { node(id: $id) { ... on Repository {
+  defaultBranchRef { target { ... on Commit { history(first: 100, after: $cursor) {
+    pageInfo { hasNextPage endCursor }
+    nodes { authors(first: 20) { nodes { user { id } } } } } } } } } } }"""
 
 
 def query(text, **variables):
@@ -50,28 +53,41 @@ def query(text, **variables):
     if body.get("errors"):
         # Messages can contain repository names, so only the types are shown.
         sys.exit(f"GraphQL errors: {sorted({e.get('type', 'unknown') for e in body['errors']})}")
-    return body["data"]["viewer"]
+    return body["data"]
+
+
+def pages(fetch):
+    """Yield the nodes of every page of a GraphQL connection."""
+    cursor = None
+    while True:
+        page = fetch(cursor)
+        yield from page["nodes"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return
+        cursor = page["pageInfo"]["endCursor"]
+
+
+def count_commits(repo_id, user_id):
+    def fetch(cursor):
+        branch = query(COMMITS, id=repo_id, cursor=cursor)["node"]["defaultBranchRef"]
+        return branch["target"]["history"] if branch else {"nodes": [], "pageInfo": {"hasNextPage": False}}
+
+    return sum(
+        any(author["user"] and author["user"]["id"] == user_id for author in commit["authors"]["nodes"])
+        for commit in pages(fetch)
+    )
 
 
 def collect():
-    account = query(ACCOUNT)
-    languages, colors, forks, cursor = Counter(), {}, Counter(), None
-    while True:
-        page = query(REPOS, author=account["id"], cursor=cursor)["repositories"]
-        for repo in page["nodes"]:
-            branch = repo["defaultBranchRef"]
-            commits = branch["target"]["history"]["totalCount"] if branch else 0
-            language = repo["primaryLanguage"]
-            name, color = (language["name"], language["color"]) if language else NO_LANGUAGE
-            colors[name] = color or NO_LANGUAGE[1]
-            # Like GitHub's contribution graph, forks do not count.
-            (forks if repo["isFork"] else languages)[name] += commits
-        if not page["pageInfo"]["hasNextPage"]:
-            break
-        cursor = page["pageInfo"]["endCursor"]
+    account = query(ACCOUNT)["viewer"]
+    languages, colors = Counter(), {}
+    for repo in pages(lambda cursor: query(REPOS, cursor=cursor)["viewer"]["repositories"]):
+        language = repo["primaryLanguage"]
+        name, color = (language["name"], language["color"]) if language else NO_LANGUAGE
+        colors[name] = color or NO_LANGUAGE[1]
+        languages[name] += count_commits(repo["id"], account["id"])
     return dict(commits=sum(languages.values()), languages=+languages, colors=colors,
-                forks=+forks, pulls=account["pullRequests"]["totalCount"],
-                issues=account["issues"]["totalCount"])
+                pulls=account["pullRequests"]["totalCount"], issues=account["issues"]["totalCount"])
 
 
 def card(theme, title, body):
