@@ -64,6 +64,10 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/0-profile-details.svg">
+    <img src="./profile-summary-card-output/github/0-profile-details.svg" width="98.5%" alt="Contributions in the last year">
+  </picture>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile-summary-card-output/github_dark/1-repos-per-language.svg">
     <img src="./profile-summary-card-output/github/1-repos-per-language.svg" width="49%" alt="Top languages by repository">
   </picture>
