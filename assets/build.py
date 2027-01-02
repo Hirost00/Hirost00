@@ -168,9 +168,9 @@ def badge_scene(t, x):
     )
     c = x + 22
     art = (
-        f'<g class="m"><path d="M{c - 11} 0h9l8 27h-9zM{c + 11} 0h-9l-8 27h9z" fill="{t["line"]}"/>'
-        f'<circle cx="{c}" cy="42" r="18" fill="{t["accent"]}"/>'
-        f'<path d="M{c - 8} 42l6 6 11-12" fill="none" stroke="{PUPIL}" stroke-width="4" '
+        f'<g class="m"><path d="M{c - 13} 34L{c - 13} 66L{c} 57L{c + 13} 66L{c + 13} 34z" fill="{t["line"]}"/>'
+        f'<circle cx="{c}" cy="27" r="20" fill="{t["accent"]}"/>'
+        f'<path d="M{c - 8} 27l6 6 11-12" fill="none" stroke="{PUPIL}" stroke-width="4" '
         'stroke-linecap="round" stroke-linejoin="round"/></g>'
     )
     return css, art, 44
