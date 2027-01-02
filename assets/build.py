@@ -5,7 +5,7 @@ Lettering is converted to outlines, so it looks the same on every device.
 Font: Outfit (SIL Open Font License 1.1), e.g. from the npm package
 @fontsource/outfit.
 
-    pip install fonttools brotli
+    pip install --require-hashes -r assets/requirements.txt
     python3 assets/build.py path/to/outfit-latin-700-normal.woff2
 """
 import sys
