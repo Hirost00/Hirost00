@@ -16,9 +16,7 @@ jobs:
           persist-credentials: false
       - run: |
           gh extension install github/gh-actions-lock --pin v0.5.1
-          gh actions-lock .github/workflows/profile-summary-cards.yml
-          git diff
-          echo "LOCK:$(base64 -w0 .github/workflows/actions.lock)"
-          echo "FLOW:$(base64 -w0 .github/workflows/profile-summary-cards.yml)"
+          git rm -q --cached .github/workflows/lock-temp.yml && rm .github/workflows/lock-temp.yml
+          gh actions-lock --verify && echo VERIFIED
         env:
           GH_TOKEN: ${{ github.token }}

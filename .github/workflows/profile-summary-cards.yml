@@ -1,6 +1,8 @@
 name: GitHub-Profile-Summary-Cards
 
 on:
+  push: # TEMPORARY
+    branches: [claude/festive-turing-t1jsr6]
   schedule: # execute every 24 hours
     - cron: "0 19 * * *"
   workflow_dispatch:
@@ -19,7 +21,7 @@ jobs:
       contents: write # to push the updated cards
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Generate cards
