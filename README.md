@@ -65,19 +65,23 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg">
-    <img src="./assets/card-profile-light.svg" width="99%" alt="Contributions per month">
+    <img src="./assets/card-profile-light.svg" width="98.5%" alt="Contributions in the last year">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repos-dark.svg">
-    <img src="./assets/card-repos-light.svg" width="49%" alt="Languages by repository">
+    <img src="./assets/card-repos-light.svg" width="49%" alt="Top languages by repository">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-commits-dark.svg">
-    <img src="./assets/card-commits-light.svg" width="49%" alt="Languages by commit">
+    <img src="./assets/card-commits-light.svg" width="49%" alt="Top languages by commit">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-stats-dark.svg">
-    <img src="./assets/card-stats-light.svg" width="99%" alt="Commits, pull requests and issues">
+    <img src="./assets/card-stats-light.svg" width="49%" alt="GitHub stats">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-hours-dark.svg">
+    <img src="./assets/card-hours-light.svg" width="49%" alt="Commits by hour of day">
   </picture>
 </p>
 
