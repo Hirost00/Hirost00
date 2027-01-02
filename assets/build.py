@@ -2,11 +2,11 @@
 """Generate the README artwork (hero and section headings).
 
 Lettering is converted to outlines, so it looks the same on every device.
-Font: Unbounded (SIL Open Font License 1.1), e.g. from the npm package
-@fontsource/unbounded.
+Font: Outfit (SIL Open Font License 1.1), e.g. from the npm package
+@fontsource/outfit.
 
     pip install fonttools brotli
-    python3 assets/build.py path/to/unbounded-latin-700-normal.woff2
+    python3 assets/build.py path/to/outfit-latin-700-normal.woff2
 """
 import sys
 from pathlib import Path
@@ -81,7 +81,7 @@ def eye(x, y, size, ring, uid):
 
     x0, y0, x1, y1 = COUNTER[1]
     cx, cy = x + (x0 + x1) / 2 * s, y - (y0 + y1) / 2 * s
-    r = (y1 - y0) * s * 0.33
+    r = (x1 - x0) * s * 0.36
     white = path(COUNTER)
     return (
         f'<path d="{path(OUTER)}" fill="{ring}"/>'
@@ -109,11 +109,11 @@ BLINK = "@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.
 
 def hero(theme, narrow):
     t = THEMES[theme]
-    w, h, size, base = (600, 180, 92, 124) if narrow else (1200, 260, 170, 194)
+    w, h, size, base = (600, 180, 122, 133) if narrow else (1200, 260, 224, 209)
     x = (w - advance("Hirost00", size)) / 2
     zero = advance("0", size)
     ex = x + advance("Hirost", size)
-    look = zero * 0.15
+    look = (COUNTER[1][2] - COUNTER[1][0]) * size / upm * 0.2
     # Plain lettering first; then the zeros wake up, look around and settle.
     css = BLINK + (
         "@keyframes wake{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.04)}}"
@@ -136,7 +136,7 @@ def hero(theme, narrow):
 
 def heading(theme, label, scene):
     t = THEMES[theme]
-    h, size, base = 72, 30, 50
+    h, size, base = 72, 36, 50
     sx = round(advance(label, size) + 22, 1)
     css, art, width = scene(t, sx)
     body = f'<path d="{outline(label, 0, base, size)}" fill="{t["text"]}"/>' + art
