@@ -1,25 +1,41 @@
 name: GitHub-Profile-Summary-Cards
 
 on:
+  push: # TEMPORARY
+    branches: [claude/festive-turing-t1jsr6]
   schedule: # execute every 24 hours
     - cron: "0 19 * * *"
   workflow_dispatch:
 
 permissions: {}
 
+concurrency:
+  group: profile-summary-cards
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     name: generate-github-cards
     permissions:
-      contents: write
-  
+      contents: write # to push the updated cards
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # v0.14.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
         with:
-          USERNAME: ${{ github.repository_owner }}
-          UTC_OFFSET: 9
+          persist-credentials: false
+      - name: Generate cards
+        run: python3 scripts/stats.py --write
+        env:
+          GH_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }} # read-only
+      - name: Push cards if they changed
+        run: |
+          git add assets/card-*.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update profile cards"
+          gh auth setup-git
+          git push
+        env:
+          GH_TOKEN: ${{ github.token }}
