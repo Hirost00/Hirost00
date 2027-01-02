@@ -65,19 +65,19 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-profile-dark.svg">
-    <img src="./assets/card-profile-light.svg" width="100%" alt="Contributions per month">
+    <img src="./assets/card-profile-light.svg" width="99%" alt="Contributions per month">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repos-dark.svg">
-    <img src="./assets/card-repos-light.svg" width="49.4%" alt="Languages by repository">
+    <img src="./assets/card-repos-light.svg" width="49%" alt="Languages by repository">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-commits-dark.svg">
-    <img src="./assets/card-commits-light.svg" width="49.4%" alt="Languages by commit">
+    <img src="./assets/card-commits-light.svg" width="49%" alt="Languages by commit">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-stats-dark.svg">
-    <img src="./assets/card-stats-light.svg" width="100%" alt="Commits, pull requests and issues">
+    <img src="./assets/card-stats-light.svg" width="99%" alt="Commits, pull requests and issues">
   </picture>
 </p>
 
