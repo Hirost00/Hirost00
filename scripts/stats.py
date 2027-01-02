@@ -23,11 +23,12 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 UTC_OFFSET = timedelta(hours=9)
+# "react" is not used in this README; another site shows those cards.
 THEMES = {
-    "light": dict(bg="#ffffff", border="#e4e2e2", title="#0366d6", text="#586069", icon="#586069"),
-    "dark": dict(bg="#0d1117", border="#2e343b", title="#0366d6", text="#77909c", icon="#8b949e"),
+    "light": dict(bg="#ffffff", border="#e4e2e2", title="#0366d6", text="#586069", icon="#586069", chart="#40c463"),
+    "dark": dict(bg="#0d1117", border="#2e343b", title="#0366d6", text="#77909c", icon="#8b949e", chart="#40c463"),
+    "react": dict(bg="#20232a", border="none", title="#61dafb", text="#ffffff", icon="#61dafb", chart="#61dafb"),
 }
-GREEN = "#40c463"
 NO_LANGUAGE = ("(none)", "#586e75")
 # Octicons, MIT License, Copyright (c) GitHub Inc.
 ICONS = {
@@ -212,7 +213,7 @@ def profile_card(theme, data):
         y = bottom - (bottom - top) * value / limit
         axis += f"M{right} {y + .5:.1f}h6"
         body += text(right + 9, y + 4, value, t["text"], 10)
-    body += (f'<path fill="{GREEN}" d="{smooth(points)}V{bottom}H{left}Z"/>'
+    body += (f'<path fill="{t["chart"]}" d="{smooth(points)}V{bottom}H{left}Z"/>'
              f'<path fill="none" stroke="{t["text"]}" d="{axis}"/>')
     body += text(525, 35, "contributions in the last year", t["text"], 10)
     name = f'{data["login"]} ({data["name"]})' if data["name"] else data["login"]
@@ -257,7 +258,7 @@ def hours_card(theme, data):
     axis = f"M{left - 7} {bottom + .5}h6V{bottom - height + .5}h-6M{left - 1} {bottom + .5}H315.5"
     for hour, count in enumerate(data["hours"]):
         x, size = left + 1.16 + 11.618 * hour, height * count / limit
-        body += f'<rect x="{x:.1f}" y="{bottom - size:.1f}" width="10.46" height="{size:.1f}" fill="{GREEN}"/>'
+        body += f'<rect x="{x:.1f}" y="{bottom - size:.1f}" width="10.46" height="{size:.1f}" fill="{t["chart"]}"/>'
         if hour in (0, 6, 12, 18, 23):
             axis += f"M{x + 5.2:.1f} {bottom}v6"
             body += text(x + 5.2, bottom + 16, hour, t["text"], 10, "middle")
