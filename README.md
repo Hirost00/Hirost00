@@ -17,19 +17,19 @@
 ### Advanced
 
 <p><picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion%2Cgmail%2Ctwitter%2Cinstagram%2Capple%2Cwindows&amp;theme=dark&amp;perline=8">
-  <source media="(max-width: 767px)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion%2Cgmail%2Ctwitter%2Cinstagram%2Capple%2Cwindows&amp;theme=light&amp;perline=8">
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion%2Cgmail%2Ctwitter%2Cinstagram%2Capple%2Cwindows&amp;theme=dark&amp;perline=14">
-  <img src="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion%2Cgmail%2Ctwitter%2Cinstagram%2Capple%2Cwindows&amp;theme=light&amp;perline=14" alt="JavaScript, TypeScript, React, HTML, CSS, Node.js, AWS, Docker, Terraform, Git, GitHub, GitHub Actions, Vite, Vitest, npm, pnpm, Bun, VS Code, Markdown, Notion, Gmail, Twitter, Instagram, Apple, Windows">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion&amp;theme=dark&amp;perline=8">
+  <source media="(max-width: 767px)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion&amp;theme=light&amp;perline=8">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion&amp;theme=dark&amp;perline=14">
+  <img src="https://skillicons.dev/icons?i=js%2Cts%2Creact%2Chtml%2Ccss%2Cnodejs%2Caws%2Cdocker%2Cterraform%2Cgit%2Cgithub%2Cgithubactions%2Cvite%2Cvitest%2Cnpm%2Cpnpm%2Cbun%2Cvscode%2Cmd%2Cnotion&amp;theme=light&amp;perline=14" alt="JavaScript, TypeScript, React, HTML, CSS, Node.js, AWS, Docker, Terraform, Git, GitHub, GitHub Actions, Vite, Vitest, npm, pnpm, Bun, VS Code, Markdown, Notion">
 </picture></p>
 
 ### Intermediate
 
 <p><picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=dark&amp;perline=8">
-  <source media="(max-width: 767px)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=light&amp;perline=8">
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=dark&amp;perline=14">
-  <img src="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=light&amp;perline=14" alt="Python, Go, PHP, Next.js, Astro, Svelte, Material UI, Tailwind CSS, Azure, DynamoDB, Prisma, Yarn, PowerShell, Emacs, Discord, Discord Bots, Arduino, Selenium">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Ccloudflare%2Cworkers%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=dark&amp;perline=8">
+  <source media="(max-width: 767px)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Ccloudflare%2Cworkers%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=light&amp;perline=8">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Ccloudflare%2Cworkers%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=dark&amp;perline=14">
+  <img src="https://skillicons.dev/icons?i=py%2Cgo%2Cphp%2Cnextjs%2Castro%2Csvelte%2Cmaterialui%2Ctailwind%2Cazure%2Ccloudflare%2Cworkers%2Cdynamodb%2Cprisma%2Cyarn%2Cpowershell%2Cemacs%2Cdiscord%2Cbots%2Carduino%2Cselenium&amp;theme=light&amp;perline=14" alt="Python, Go, PHP, Next.js, Astro, Svelte, Material UI, Tailwind CSS, Azure, Cloudflare, Cloudflare Workers, DynamoDB, Prisma, Yarn, PowerShell, Emacs, Discord, Discord Bots, Arduino, Selenium">
 </picture></p>
 
 ### Basic
