@@ -41,15 +41,6 @@
   <img src="https://skillicons.dev/icons?i=java%2Cswift%2Ckotlin%2Cdart%2Cruby%2Cc%2Cr%2Crust%2Cjquery%2Cfastapi%2Cdjango%2Cpostgres%2Cmysql%2Csqlite%2Cfirebase%2Cgcp%2Cnginx%2Cgradle%2Clinux%2Cubuntu%2Cvim%2Candroidstudio%2Cpostman%2Cfigma%2Creplit%2Canaconda%2Ccmake&amp;theme=light&amp;perline=14" alt="Java, Swift, Kotlin, Dart, Ruby, C, R, Rust, jQuery, FastAPI, Django, PostgreSQL, MySQL, SQLite, Firebase, Google Cloud, Nginx, Gradle, Linux, Ubuntu, Vim, Android Studio, Postman, Figma, Replit, Anaconda, CMake">
 </picture></p>
 
-<details>
-<summary>Text version</summary>
-
-- **Advanced**: JavaScript, TypeScript, React, HTML, CSS, Node.js, AWS, Docker, Terraform, Git, GitHub, GitHub Actions, Vite, Vitest, npm, pnpm, Bun, VS Code, Markdown, Notion, Gmail, Twitter, Instagram, Apple, Windows
-- **Intermediate**: Python, Go, PHP, Next.js, Astro, Svelte, Material UI, Tailwind CSS, Azure, DynamoDB, Prisma, Yarn, PowerShell, Emacs, Discord, Discord Bots, Arduino, Selenium
-- **Basic**: Java, Swift, Kotlin, Dart, Ruby, C, R, Rust, jQuery, FastAPI, Django, PostgreSQL, MySQL, SQLite, Firebase, Google Cloud, Nginx, Gradle, Linux, Ubuntu, Vim, Android Studio, Postman, Figma, Replit, Anaconda, CMake
-
-</details>
-
 <h2>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/heading-certifications-dark.svg">
