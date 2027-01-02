@@ -1,8 +1,6 @@
 name: GitHub-Profile-Summary-Cards
 
 on:
-  push: # TEMPORARY
-    branches: [claude/card-react-theme]
   schedule: # execute every 24 hours
     - cron: "0 19 * * *"
   workflow_dispatch:
