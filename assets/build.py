@@ -20,9 +20,9 @@ from fontTools.ttLib import TTFont
 OUT = Path(__file__).parent
 
 THEMES = {
-    "light": dict(panel="#FFD23F", word="#1B1B1F", text="#1F2328", ring="#1F2328",
+    "light": dict(panel="#FFD23F", word="#1B1B1F", text="#1F2328",
                   accent="#F2B705", line="#1F2328"),
-    "dark": dict(panel="#232838", word="#FFD23F", text="#F0F6FC", ring="#FFD23F",
+    "dark": dict(panel="#232838", word="#FFD23F", text="#F0F6FC",
                  accent="#FFD23F", line="#8B949E"),
 }
 WHITE, PUPIL = "#FFFFFF", "#1B1B1F"
@@ -136,17 +136,11 @@ def hero(theme, narrow):
 
 def heading(theme, label, scene):
     t = THEMES[theme]
-    h, size, base, es = 72, 30, 50, 48
-    zero = advance("0", es)
-    ex = advance(label, size) + 26
-    sx = ex + 2 * zero + 16
+    h, size, base = 72, 30, 50
+    sx = round(advance(label, size) + 22, 1)
     css, art, width = scene(t, sx)
-    body = (
-        f'<path d="{outline(label, 0, base, size)}" fill="{t["text"]}"/>'
-        + eye(ex, 57, es, t["ring"], "a") + eye(ex + zero, 57, es, t["ring"], "b") + art
-    )
+    body = f'<path d="{outline(label, 0, base, size)}" fill="{t["text"]}"/>' + art
     # Fixed width keeps all headings at the same scale.
-    css = BLINK + ".lid{animation:blink 7s 5s infinite}" + css
     assert sx + width <= 520, (label, sx + width)
     return svg(520, h, label, css, body)
 
@@ -155,9 +149,7 @@ def stack_scene(t, x):
     css = (
         "@keyframes drop{from{transform:translateY(-76px)}70%{transform:translateY(0)}"
         "82%{transform:translateY(-4px)}to{transform:translateY(0)}}"
-        "@keyframes follow{0%{transform:translate(4px,-5px)}100%{transform:translate(5px,4px)}}"
         ".b{animation:drop .6s cubic-bezier(.5,0,.8,1) both}"
-        ".pupil{transform:translate(5px,1px);animation:follow .6s .5s 3 both}"
     )
     fills = [t["accent"], t["line"], t["accent"]]
     art = "".join(
@@ -172,10 +164,7 @@ def badge_scene(t, x):
     css = (
         "@keyframes swing{0%{transform:translateY(-76px) rotate(0)}30%{transform:translateY(0) rotate(0)}"
         "45%{transform:rotate(14deg)}62%{transform:rotate(-10deg)}80%{transform:rotate(5deg)}100%{transform:rotate(0)}}"
-        "@keyframes gaze{0%{transform:translate(4px,-6px)}30%,100%{transform:translate(5px,-2px)}"
-        "45%{transform:translate(2px,-2px)}62%{transform:translate(6px,-2px)}}"
         f".m{{transform-origin:{x + 22}px 0;animation:swing 2.2s .5s ease-out both}}"
-        ".pupil{transform:translate(5px,-2px);animation:gaze 2.2s .5s ease-out both}"
     )
     c = x + 22
     art = (
@@ -191,11 +180,8 @@ def graph_scene(t, x):
     css = (
         "@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}"
         "@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}"
-        "@keyframes track{0%{transform:translate(3px,5px)}45%{transform:translate(5px,1px)}"
-        "70%{transform:translate(5px,3px)}100%{transform:translate(6px,-4px)}}"
         ".l{stroke-dasharray:100;animation:draw 2s .5s ease-in-out both}"
         f".d{{transform-origin:{x + 104}px 18px;animation:pop .3s 2.4s ease-out both}}"
-        ".pupil{transform:translate(6px,-4px);animation:track 2s .5s ease-in-out both}"
     )
     art = (
         f'<path class="l" pathLength="100" d="M{x + 2} 54L{x + 26} 38L{x + 50} 46L{x + 74} 28L{x + 104} 18" '
